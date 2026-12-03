@@ -64,7 +64,7 @@ def run():
             print(f"Рекомендации новых друзей для id{target_id}:")
             rec_rows = [
                 [
-                    rec["id"], rec["name"], rec["city"], ", ".join(rec["interests"]), ", ".join(rec["sample_mutuals"]),
+                    rec["id"], rec["name"], rec["city"], ", ".join(rec["interests"]), rec["mutual_count"], ", ".join(rec["sample_mutuals"]),
                 ]
                 for rec in recommendations
             ]
