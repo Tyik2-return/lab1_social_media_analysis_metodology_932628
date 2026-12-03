@@ -23,6 +23,7 @@ def load_network_batch(session, users, friendships):
         "UNWIND $friendships AS pair "
         "MATCH (left:Person {id: pair.left_id}) "
         "MATCH (right:Person {id: pair.right_id}) "
+        "WHERE left <> right AND NOT (left)-[:FRIEND]-(right) "
         "MERGE (left)-[:FRIEND]->(right)"
     )
     session.run(friendships_query, friendships=friendships).consume()
